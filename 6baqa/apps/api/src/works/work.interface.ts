@@ -1,3 +1,7 @@
+/** Top-level project kinds shown as filters on the site. */
+export const WORK_KINDS = ['tools', 'games'] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+
 export interface WorkFact {
   label: string;
   /** May contain newlines (rendered as multiple lines). */
@@ -52,6 +56,8 @@ export interface Work {
   /** Stable identifier, also the asset filename stem. */
   slug: string;
   title: string;
+  /** Top-level kind used by the site filter. */
+  kind: WorkKind;
   category: string;
   year: string;
   /** Two-digit display index, e.g. "01". */

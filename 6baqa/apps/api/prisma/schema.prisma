@@ -20,6 +20,8 @@ model Work {
 
   // --- English (base) authored content ---
   title       String
+  /// Top-level project kind for the site filter: "tools" | "games".
+  kind        String @default("tools")
   category    String
   year        String
   description String

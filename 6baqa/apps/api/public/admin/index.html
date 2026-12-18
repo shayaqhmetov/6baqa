@@ -144,6 +144,13 @@
         <div class="field"><label>Year</label><input id="f_year" /></div>
       </div>
       <div class="field">
+        <label>Kind — site filter</label>
+        <select id="f_kind">
+          <option value="tools">Tools</option>
+          <option value="games">Games</option>
+        </select>
+      </div>
+      <div class="field">
         <label>Category</label>
         <input id="f_category" list="categoryList" placeholder="Pick an existing one or type a new category" />
         <datalist id="categoryList"></datalist>
@@ -329,7 +336,7 @@ async function loadList() {
       '<button class="ghost up">↑</button><button class="ghost down">↓</button>' +
       '<button class="edit">Edit</button>';
     item.querySelector('.title').textContent = w.title + '  (' + w.slug + ')';
-    item.querySelector('.sub').textContent = (w.category || '') + ' · ' + (w.year || '');
+    item.querySelector('.sub').textContent = (w.kind || 'tools') + ' · ' + (w.category || '') + ' · ' + (w.year || '');
     item.querySelector('.edit').addEventListener('click', () => openEditor(w.id));
     item.querySelector('.up').addEventListener('click', () => move(item, -1));
     item.querySelector('.down').addEventListener('click', () => move(item, 1));
@@ -380,6 +387,7 @@ async function openEditor(id) {
   $('f_order').value = w.order ?? 0;
   $('f_title').value = w.title || '';
   $('f_year').value = w.year || '';
+  $('f_kind').value = w.kind === 'games' ? 'games' : 'tools';
   $('f_category').value = w.category || '';
   $('categoryList').innerHTML = CATEGORIES.map((c) => '<option></option>').join('');
   $('categoryList').querySelectorAll('option').forEach((o, i) => { o.value = CATEGORIES[i]; });
@@ -402,7 +410,7 @@ async function openEditor(id) {
 }
 
 function blankWork() {
-  return { slug: '', order: 0, title: '', category: '', year: '', description: '', tagline: '',
+  return { slug: '', order: 0, title: '', kind: 'tools', category: '', year: '', description: '', tagline: '',
     tags: [], facts: [], socials: [], website: null, modules: null, ru: null, poster: '', preview: '',
     reel: { heroLabel: '', idea: '', videoCaption: '', process: '', proc1Label: '', proc2Label: '', quote: '', wideLabel: '' } };
 }
@@ -416,6 +424,7 @@ function collect() {
     slug: $('f_slug').value.trim(),
     order: Number($('f_order').value) || 0,
     title: $('f_title').value,
+    kind: $('f_kind').value,
     category: $('f_category').value.trim(),
     year: $('f_year').value,
     description: $('f_description').value,

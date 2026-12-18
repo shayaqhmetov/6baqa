@@ -23,14 +23,29 @@
     </div>
   </header>
 
-  <section class="meta-row mono" id="info">
+  <section class="meta-row mono">
     <p data-i18n="meta.studio">Indie developer — est. 2021</p>
     <p id="work-count">Selected work — 06</p>
   </section>
 
   <section class="work" id="work">
+    <nav class="work-filter mono" id="work-filter" aria-label="Filter"></nav>
     <div class="work-grid" id="work-grid" aria-busy="true">
       <!-- Cards are rendered from the NestJS API by src/main.ts -->
+    </div>
+  </section>
+
+  <section class="about" id="info" aria-labelledby="about-title">
+    <h2 class="about-label mono" id="about-title" data-i18n="about.label">Info</h2>
+    <div class="about-body">
+      <p class="about-lead" data-i18n="about.lead">6baqa is an indie developer making games and practical tools for everyday tasks.</p>
+      <p class="about-text" data-i18n="about.text">I take every project from idea to launch myself, working with AI on the design, code and art. The tools solve real problems: planning, money, habits. The games are where the experiments happen.</p>
+      <dl class="about-facts">
+        <div><dt class="mono" data-i18n="about.sinceLabel">Founded</dt><dd>2021</dd></div>
+        <div><dt class="mono" data-i18n="about.focusLabel">Focus</dt><dd data-i18n="about.focus">Games · Tools</dd></div>
+        <div><dt class="mono" data-i18n="about.teamLabel">Team</dt><dd data-i18n="about.team">Solo + AI</dd></div>
+        <div><dt class="mono" data-i18n="about.contactLabel">Contact</dt><dd><a href="mailto:hi@6baqa.games">hi@6baqa.games</a></dd></div>
+      </dl>
     </div>
   </section>
 

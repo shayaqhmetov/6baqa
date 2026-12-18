@@ -19,6 +19,7 @@ export const CATALOGUE: ReadonlyArray<WorkSeed> = [
   {
     slug: '99node',
     title: '99node',
+    kind: 'tools',
     category: 'Roadmap Builder',
     year: '2026',
     description:
@@ -55,6 +56,7 @@ export const CATALOGUE: ReadonlyArray<WorkSeed> = [
   {
     slug: 'qurbaqa',
     title: 'Qurbaqa',
+    kind: 'tools',
     category: 'Finance & Nutrition App',
     year: '2025',
     description:
@@ -134,6 +136,7 @@ type WorkRow = {
   slug: string;
   order: number;
   title: string;
+  kind: string;
   category: string;
   year: string;
   description: string;
@@ -154,6 +157,7 @@ function rowToAuthored(row: WorkRow): AuthoredWork {
   return {
     slug: row.slug,
     title: row.title,
+    kind: row.kind === 'games' ? 'games' : 'tools',
     category: row.category,
     year: row.year,
     description: row.description,

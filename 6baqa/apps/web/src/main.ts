@@ -1,5 +1,5 @@
 import './style.css';
-import type { Work } from './types';
+import type { Work, WorkKind } from './types';
 import {
   applyStaticStrings,
   getLang,
@@ -11,6 +11,16 @@ import {
 const grid = document.querySelector<HTMLDivElement>('#work-grid');
 const countEl = document.querySelector<HTMLParagraphElement>('#work-count');
 const langSlot = document.querySelector<HTMLDivElement>('#lang-switch');
+const filterEl = document.querySelector<HTMLElement>('#work-filter');
+
+type Filter = 'all' | WorkKind;
+const FILTERS: Filter[] = ['all', 'games', 'tools'];
+
+/** Active filter lives in the query string (?kind=games) so it's linkable. */
+function readFilter(): Filter {
+  const k = new URLSearchParams(location.search).get('kind');
+  return k === 'games' || k === 'tools' ? k : 'all';
+}
 
 const lang = getLang();
 
@@ -55,12 +65,37 @@ async function render(): Promise<void> {
     if (!res.ok) throw new Error(`API responded ${res.status}`);
     const works: Work[] = await res.json();
 
-    grid.innerHTML = works.map(cardMarkup).join('');
     grid.removeAttribute('aria-busy');
 
-    if (countEl) {
-      countEl.textContent = `${t('meta.count', lang)} — ${String(works.length).padStart(2, '0')}`;
-    }
+    const show = (filter: Filter): void => {
+      const list = filter === 'all' ? works : works.filter((w) => w.kind === filter);
+      grid.innerHTML = list.length
+        ? list.map(cardMarkup).join('')
+        : `<p class="work-error mono">${t('grid.empty', lang)}</p>`;
+      if (countEl) {
+        countEl.textContent = `${t('meta.count', lang)} — ${String(list.length).padStart(2, '0')}`;
+      }
+      if (filterEl) {
+        filterEl.innerHTML = FILTERS.map((f) => {
+          const n = f === 'all' ? works.length : works.filter((w) => w.kind === f).length;
+          const active = f === filter;
+          return `<button type="button" class="filter-btn${active ? ' is-active' : ''}" data-filter="${f}"${
+            active ? ' aria-pressed="true"' : ' aria-pressed="false"'
+          }>${esc(t(`filter.${f}`, lang))}<sup>${n}</sup></button>`;
+        }).join('');
+        filterEl.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const next = b.dataset.filter as Filter;
+            const url = new URL(location.href);
+            if (next === 'all') url.searchParams.delete('kind');
+            else url.searchParams.set('kind', next);
+            history.replaceState(null, '', url);
+            show(next);
+          });
+        });
+      }
+    };
+    show(readFilter());
   } catch (err) {
     grid.removeAttribute('aria-busy');
     grid.innerHTML = `<p class="work-error mono">${t('grid.error', lang)}</p>`;

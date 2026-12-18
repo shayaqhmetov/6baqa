@@ -21,6 +21,7 @@ async function main() {
       slug: w.slug,
       order: i,
       title: w.title,
+      kind: w.kind,
       category: w.category,
       year: w.year,
       description: w.description,

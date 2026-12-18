@@ -104,6 +104,32 @@ a:hover { color: inherit; }
   margin: 0;
 }
 
+/* ── Work filter (All / Games / Tools) ──────────────── */
+.work-filter {
+  display: flex;
+  gap: 22px;
+  margin: 0 0 24px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.filter-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+}
+.filter-btn sup { font-size: 0.75em; margin-left: 3px; }
+.filter-btn:hover { opacity: 0.75; }
+.filter-btn.is-active { opacity: 1; }
+
 /* ── Work grid ──────────────────────────────────────── */
 .work {
   padding: 0 40px 40px;
@@ -197,6 +223,54 @@ a:hover { color: inherit; }
   opacity: 0.5;
   margin: 4px 0 0;
 }
+
+/* ── About / Info ───────────────────────────────────── */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 32px 22px;
+  border-top: 1px solid var(--rule);
+  margin: 40px 40px 0;
+  padding: 56px 0 0;
+  scroll-margin-top: 80px;
+}
+.about-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  margin: 0;
+}
+.about-body { max-width: 860px; }
+.about-lead {
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+}
+.about-text {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.75;
+  max-width: 600px;
+  margin: 0 0 40px;
+}
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 22px;
+  margin: 0;
+}
+.about-facts dt {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.45;
+  margin: 0 0 8px;
+}
+.about-facts dd { margin: 0; font-size: 14px; }
+.about-facts a { border-bottom: 1px solid var(--rule); }
+.about-facts a:hover { border-color: currentColor; }
 
 /* ── Footer ─────────────────────────────────────────── */
 .site-footer {
@@ -559,6 +633,8 @@ a:hover { color: inherit; }
   .work { padding: 0 24px 32px; }
   .site-footer { padding: 48px 24px 32px; }
   .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; margin: 32px 24px 0; padding-top: 40px; }
+  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Detail: collapse the two columns below 900px */

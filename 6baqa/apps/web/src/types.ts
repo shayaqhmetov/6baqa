@@ -1,4 +1,6 @@
 /** Shapes returned by the NestJS `/api/works` endpoints. */
+export type WorkKind = 'tools' | 'games';
+
 export interface WorkFact {
   label: string;
   value: string;
@@ -46,6 +48,7 @@ export interface WorkNext {
 export interface Work {
   slug: string;
   title: string;
+  kind: WorkKind;
   category: string;
   year: string;
   index: string;

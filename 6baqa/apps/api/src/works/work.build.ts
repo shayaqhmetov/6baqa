@@ -31,6 +31,7 @@ export function toWork(
   return {
     slug,
     title: authored.title,
+    kind: authored.kind,
     category: authored.category,
     year: authored.year,
     index: String(position + 1).padStart(2, '0'),

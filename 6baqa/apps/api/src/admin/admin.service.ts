@@ -6,6 +6,7 @@ import {
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuthoredWork } from '../works/authored.interface';
+import { WORK_KINDS } from '../works/work.interface';
 
 /** The editable payload the admin panel sends. All content fields, plus order. */
 export type WorkInput = AuthoredWork & { order?: number };
@@ -81,6 +82,11 @@ export class AdminService {
     }
     if (!input.title) throw new BadRequestException('title is required');
     if (!input.reel) throw new BadRequestException('reel is required');
+    if (input.kind && !WORK_KINDS.includes(input.kind)) {
+      throw new BadRequestException(
+        `kind must be one of: ${WORK_KINDS.join(', ')}`,
+      );
+    }
   }
 
   /** Map the authored input onto Prisma create/update data, handling the
@@ -95,6 +101,7 @@ export class AdminService {
       slug: input.slug,
       order,
       title: input.title,
+      kind: input.kind ?? 'tools',
       category: input.category ?? '',
       year: input.year ?? '',
       description: input.description ?? '',

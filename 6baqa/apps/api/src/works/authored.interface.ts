@@ -2,6 +2,7 @@ import {
   WorkFact,
   WorkLink,
   WorkModule,
+  WorkKind,
   WorkReel,
 } from './work.interface';
 import { WorkTranslation } from './works.i18n';
@@ -27,6 +28,7 @@ export type AuthoredReel = Pick<
 export interface AuthoredWork {
   slug: string;
   title: string;
+  kind: WorkKind;
   category: string;
   year: string;
   description: string;
